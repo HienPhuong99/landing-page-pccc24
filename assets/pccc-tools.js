@@ -430,6 +430,38 @@
     );
   }
 
+  function buildOrderSummaryText(cart, phone, address) {
+    const base = sanitizeCart(cart);
+    const summary = summarizeCart(base);
+    const lines = [
+      'ĐƠN HÀNG THIẾT BỊ PCCC24',
+      `SĐT liên hệ: ${String(phone || '').trim()}`,
+    ];
+    if (String(address || '').trim()) {
+      lines.push(`Địa chỉ giao: ${String(address).trim()}`);
+    }
+    lines.push('Danh sách thiết bị:');
+    for (const item of base) {
+      lines.push(`- ${item.name} x${item.qty} = ${(item.price * item.qty).toLocaleString('vi-VN')} đ`);
+    }
+    lines.push(`Tạm tính: ${summary.totalPrice.toLocaleString('vi-VN')} đ`);
+    return lines.join('\n');
+  }
+
+  function buildLeadSummaryText(input) {
+    const inp = input && typeof input === 'object' ? input : {};
+    const lines = [
+      'YÊU CẦU TƯ VẤN / KHẢO SÁT PCCC',
+      `Khách hàng: ${String(inp.name || '').trim()}`,
+      `SĐT: ${String(inp.phone || '').trim()}`,
+    ];
+    if (String(inp.type || '').trim()) lines.push(`Loại công trình: ${String(inp.type).trim()}`);
+    if (String(inp.need || '').trim()) lines.push(`Nhu cầu: ${String(inp.need).trim()}`);
+    if (String(inp.address || '').trim()) lines.push(`Địa chỉ / khu vực: ${String(inp.address).trim()}`);
+    if (String(inp.note || '').trim()) lines.push(`Ghi chú: ${String(inp.note).trim()}`);
+    return lines.join('\n');
+  }
+
   return {
     escHtml,
     parseNonNegNumber,
@@ -443,5 +475,7 @@
     upsertCart,
     updateCartItemQty,
     summarizeCart,
+    buildOrderSummaryText,
+    buildLeadSummaryText,
   };
 }));

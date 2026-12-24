@@ -114,6 +114,12 @@ assert.equal(PcccTools.summarizeCart(c2).totalPrice, 5 * 280000 + 390000);
 const c3 = PcccTools.updateCartItemQty(c2, 'mt3', -1);
 assert.equal(c3.length, 1, 'Giảm qty về 0 phải xóa khỏi giỏ');
 
+// Summary handoff builders
+const orderTxt = PcccTools.buildOrderSummaryText(c2, '0961.599.114', '262 Đỗ Mười');
+assert.ok(orderTxt.includes('0961.599.114') && orderTxt.includes('262 Đỗ Mười') && orderTxt.includes('Bình ABC x5'));
+const leadTxt = PcccTools.buildLeadSummaryText({ name: 'Anh A', phone: '0961.599.114', type: 'Nhà xưởng', need: 'Báo giá' });
+assert.ok(leadTxt.includes('Anh A') && leadTxt.includes('Nhà xưởng') && leadTxt.includes('Báo giá'));
+
 // ------------------------------------------------------------------
 // 2. Static audit toàn bộ 5 HTML + assets/*.js + netlify.toml + _redirects
 // ------------------------------------------------------------------
@@ -145,12 +151,18 @@ for (const f of htmlFiles) {
     assert.match(b[0], /rel=["'][^"']*noopener[^"']*noreferrer[^"']*["']/i, `${f}: thiếu rel="noopener noreferrer": ${b[0]}`);
   }
 
-  // SEO tags
+  // SEO tags (locked strictly to live Netlify host)
+  const expectedHost = 'https://landing-page-pccc24.netlify.app';
+  const expectedPath = f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, '');
+  const expectedUrl = expectedHost + expectedPath;
   assert.match(html, /<title>[\s\S]+?<\/title>/i, `${f}: thiếu <title>`);
   assert.match(html, /<meta\s+name=["']description["']\s+content=["'][^"']+["']/i, `${f}: thiếu meta description`);
-  assert.match(html, /<link\s+rel=["']canonical["']\s+href=["']https:\/\/pccc24\.com[^"']*["']/i, `${f}: thiếu canonical`);
+  assert.ok(html.includes(`<link rel="canonical" href="${expectedUrl}">`), `${f}: canonical phải là ${expectedUrl}`);
+  assert.ok(html.includes(`<meta property="og:url" content="${expectedUrl}">`), `${f}: og:url phải là ${expectedUrl}`);
   assert.match(html, /<meta\s+property=["']og:title["']\s+content=["'][^"']+["']/i, `${f}: thiếu og:title`);
   assert.match(html, /<script\s+type=["']application\/ld\+json["']>/i, `${f}: thiếu JSON-LD`);
+  const ldMatch = html.match(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+  assert.equal(JSON.parse(ldMatch[1]).url, expectedUrl, `${f}: JSON-LD url phải là ${expectedUrl}`);
 
   // Hash anchors
   const ids = new Set([...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]));
@@ -175,7 +187,13 @@ const v2Html = fs.readFileSync(path.join(ROOT, 'landing-v2.html'), 'utf8');
 assert.ok(!v2Html.includes("onclick=\"updateCartQty('${item.id}'"), 'landing-v2.html không được nối chuỗi onclick inline cho cart');
 assert.ok(v2Html.includes('assets/pccc-tools.js'), 'landing-v2.html phải nạp assets/pccc-tools.js');
 
+const v3Html = fs.readFileSync(path.join(ROOT, 'landing-v3.html'), 'utf8');
 const v4Html = fs.readFileSync(path.join(ROOT, 'landing-v4.html'), 'utf8');
+for (const [name, content] of [['landing-v2.html', v2Html], ['landing-v3.html', v3Html], ['landing-v4.html', v4Html]]) {
+  for (const banned of ['đã được gửi thành công', 'đã được chuyển tới', 'Đã gửi yêu cầu khảo sát thành công']) {
+    assert.ok(!content.includes(banned), `${name}: không được báo giả "${banned}" khi không có backend`);
+  }
+}
 const faqBlock = v4Html.slice(v4Html.indexOf('function toggleFaq('), v4Html.indexOf('function toggleFaq(') + 320);
 assert.ok(
   faqBlock.indexOf('if (!answer || !icon) return;') > -1

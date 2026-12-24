@@ -7,17 +7,17 @@
   <title>Thi Công PCCC Trọn Gói - Tổng Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA</title>
   <meta name="description"
     content="Tổng thầu PCCC Hoàng Quân Phát - 15+ năm kinh nghiệm tư vấn, thiết kế, thẩm duyệt & thi công hệ thống phòng cháy chữa cháy trọn gói theo đúng QCVN 10:2025/BCA và NĐ 105/2025. 300+ dự án doanh nghiệp đã nghiệm thu.">
-  <link rel="canonical" href="https://pccc24.com/landing-v4">
+  <link rel="canonical" href="https://landing-page-pccc24.netlify.app/landing-v4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Thi Công PCCC Trọn Gói - Tổng Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA">
   <meta property="og:description" content="Tổng thầu PCCC Hoàng Quân Phát: tư vấn, thiết kế, thẩm duyệt & thi công trọn gói theo QCVN 10:2025/BCA và Nghị định 105/2025.">
-  <meta property="og:url" content="https://pccc24.com/landing-v4">
+  <meta property="og:url" content="https://landing-page-pccc24.netlify.app/landing-v4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "PCCC Hoàng Quân Phát",
-    "url": "https://pccc24.com/landing-v4",
+    "url": "https://landing-page-pccc24.netlify.app/landing-v4",
     "telephone": "+84961599114",
     "address": {
       "@type": "PostalAddress",
@@ -2344,6 +2344,7 @@
             </span>
           </div>
 
+          <div id="lead-handoff-box" hidden class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-xs space-y-2"></div>
         </form>
       </div>
 
@@ -2545,6 +2546,7 @@
             </svg>
           </button>
         </div>
+        <div id="modal-handoff-box" hidden class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-xs space-y-2"></div>
       </form>
 
     </div>
@@ -2833,6 +2835,28 @@
       }
     });
 
+    let lastV4LeadSummary = '';
+    let lastV4ModalSummary = '';
+    function copySummaryText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép yêu cầu — hãy dán vào Zalo 0961.599.114.')).catch(() => showToast('Hãy sao chép nội dung thủ công.'));
+      } else {
+        showToast('Hãy sao chép nội dung thủ công.');
+      }
+    }
+    function renderHandoffBox(boxId, text, copyAttr) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.hidden = false;
+      box.innerHTML = `<div class="font-bold text-amber-900">Trang tĩnh chưa nối máy chủ nhận form — thông tin vẫn được giữ nguyên.</div>
+        <pre class="whitespace-pre-wrap bg-white border border-amber-200 rounded-lg p-2 text-[11px] max-h-32 overflow-y-auto">${window.PcccTools.escHtml(text)}</pre>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" ${copyAttr} class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Sao chép nội dung</button>
+          <a href="https://zalo.me/0961599114" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Mở Zalo 0961.599.114</a>
+          <a href="tel:0961599114" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold">Gọi 0961.599.114</a>
+        </div>`;
+    }
+
     function handleModalSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('modal-name').value.trim();
@@ -2846,11 +2870,13 @@
       }
       const type = document.getElementById('modal-type').value;
       const need = document.getElementById('modal-need').value;
-
-      closeSurveyModal();
-      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phoneCheck.formatted} trong 5-10 phút.`);
-      e.target.reset();
-      showToast('Đã gửi yêu cầu khảo sát thành công!');
+      const addrEl = document.getElementById('modal-address');
+      lastV4ModalSummary = window.PcccTools.buildLeadSummaryText({
+        name, phone: phoneCheck.formatted, type, need, address: addrEl ? addrEl.value : '',
+      });
+      copySummaryText(lastV4ModalSummary);
+      renderHandoffBox('modal-handoff-box', lastV4ModalSummary, 'data-copy-modal');
+      showToast('Đã tạo nội dung yêu cầu — vui lòng gửi qua Zalo hoặc gọi hotline.');
     }
 
     function toggleFaq(index) {
@@ -2887,10 +2913,12 @@
       }
       const type = document.getElementById('lead-type').value;
       const need = document.getElementById('lead-need').value;
-
-      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng PCCC Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phoneCheck.formatted} trong 5-10 phút.`);
-      e.target.reset();
-      showToast('Đã gửi yêu cầu khảo sát thành công!');
+      lastV4LeadSummary = window.PcccTools.buildLeadSummaryText({
+        name, phone: phoneCheck.formatted, type, need,
+      });
+      copySummaryText(lastV4LeadSummary);
+      renderHandoffBox('lead-handoff-box', lastV4LeadSummary, 'data-copy-lead');
+      showToast('Đã tạo nội dung yêu cầu — vui lòng gửi qua Zalo hoặc gọi hotline.');
     }
 
     function showToast(text) {
@@ -2947,6 +2975,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const leadBox = document.getElementById('lead-handoff-box');
+      if (leadBox) leadBox.addEventListener('click', (e) => { if (e.target.closest('[data-copy-lead]') && lastV4LeadSummary) copySummaryText(lastV4LeadSummary); });
+      const modalBox = document.getElementById('modal-handoff-box');
+      if (modalBox) modalBox.addEventListener('click', (e) => { if (e.target.closest('[data-copy-modal]') && lastV4ModalSummary) copySummaryText(lastV4ModalSummary); });
       setStep(1);
       startAutoPlay();
       initCountUp();
