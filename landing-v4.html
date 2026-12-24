@@ -7,6 +7,26 @@
   <title>Thi Công PCCC Trọn Gói - Tổng Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA</title>
   <meta name="description"
     content="Tổng thầu PCCC Hoàng Quân Phát - 15+ năm kinh nghiệm tư vấn, thiết kế, thẩm duyệt & thi công hệ thống phòng cháy chữa cháy trọn gói theo đúng QCVN 10:2025/BCA và NĐ 105/2025. 300+ dự án doanh nghiệp đã nghiệm thu.">
+  <link rel="canonical" href="https://pccc24.com/landing-v4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thi Công PCCC Trọn Gói - Tổng Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA">
+  <meta property="og:description" content="Tổng thầu PCCC Hoàng Quân Phát: tư vấn, thiết kế, thẩm duyệt & thi công trọn gói theo QCVN 10:2025/BCA và Nghị định 105/2025.">
+  <meta property="og:url" content="https://pccc24.com/landing-v4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PCCC Hoàng Quân Phát",
+    "url": "https://pccc24.com/landing-v4",
+    "telephone": "+84961599114",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "262 Đỗ Mười, Phường Tam Bình",
+      "addressLocality": "TP. Hồ Chí Minh",
+      "addressCountry": "VN"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -2370,7 +2390,7 @@
             </li>
             <li class="flex items-start gap-2">
               <strong class="text-white flex-shrink-0">Website chính thức:</strong>
-              <a href="https://pccc24.com" target="_blank"
+              <a href="https://pccc24.com" target="_blank" rel="noopener noreferrer"
                 class="text-slate-200 hover:underline font-mono-tech focus:outline-none focus:underline">pccc24.com</a>
             </li>
             <li class="flex items-start gap-2">
@@ -2570,6 +2590,7 @@
   <!-- ======================================================== -->
   <!-- 20. JAVASCRIPT LOGIC ENGINE -->
   <!-- ======================================================== -->
+  <script src="assets/pccc-tools.js"></script>
   <script>
     // 6-step details data: Lean, punchy action points with high scannability
     const stepData = {
@@ -2619,7 +2640,10 @@
 
     let currentStep = 1;
     let autoPlayInterval = null;
-    let isPaused = false;
+    let manualPaused = false;
+    let hoverPaused = false;
+    const isEffectivelyPaused = () => manualPaused || hoverPaused;
+    let toastTimer = null;
     const STEP_DURATION = 5000;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2649,8 +2673,8 @@
                 ${data.stepNum}
               </div>
               <div class="flex items-center gap-2 text-[11px] text-slate-300 font-mono-tech">
-                <span class="inline-block w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>
-                <span>${isPaused ? 'Tạm dừng (Rê chuột)' : 'Tự động chuyển tiếp (5s)'}</span>
+                <span class="inline-block w-2 h-2 rounded-full ${isEffectivelyPaused() ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>
+                <span>${manualPaused ? 'Tạm dừng' : (hoverPaused ? 'Tạm dừng (Rê chuột)' : 'Tự động chuyển tiếp (5s)')}</span>
               </div>
             </div>
             <h3 class="text-xl sm:text-2xl font-black text-white">${data.title}</h3>
@@ -2665,7 +2689,7 @@
             <div class="text-xs font-bold text-white mt-1">Cam Kết Tiến Độ & Pháp Lý 100%</div>
             <div class="flex items-center gap-2 mt-4">
               <button type="button" onclick="prevStep()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-400">◀ Trước</button>
-              <button type="button" onclick="toggleAutoPlay()" id="btn-toggle-play" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-red-400">${isPaused ? '▶ Tiếp tục' : '⏸ Dừng'}</button>
+              <button type="button" onclick="toggleAutoPlay()" id="btn-toggle-play" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-red-400">${manualPaused ? '▶ Tiếp tục' : '⏸ Dừng'}</button>
               <button type="button" onclick="nextStep()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 focus:outline-none focus:ring-1 focus:ring-red-400">Sau ▶</button>
             </div>
           </div>
@@ -2674,7 +2698,7 @@
 
       setTimeout(() => {
         const bar = document.getElementById('step-progress-bar');
-        if (bar && !isPaused && !prefersReducedMotion) {
+        if (bar && !isEffectivelyPaused() && !prefersReducedMotion) {
           bar.style.width = '100%';
         }
       }, 50);
@@ -2698,7 +2722,7 @@
       if (prefersReducedMotion) return;
       stopAutoPlay();
       autoPlayInterval = setInterval(() => {
-        if (!isPaused) {
+        if (!isEffectivelyPaused()) {
           nextStep();
         }
       }, STEP_DURATION);
@@ -2717,7 +2741,7 @@
     }
 
     function toggleAutoPlay() {
-      isPaused = !isPaused;
+      manualPaused = !manualPaused;
       setStep(currentStep);
     }
 
@@ -2812,12 +2836,19 @@
     function handleModalSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('modal-name').value.trim();
-      const phone = document.getElementById('modal-phone').value.trim();
+      const phoneInput = document.getElementById('modal-phone');
+      const phoneCheck = window.PcccTools.validateVnPhone(phoneInput.value);
+      if (!phoneCheck.ok) {
+        alert('Vui lòng nhập số điện thoại Việt Nam hợp lệ (VD: 0961599114 hoặc +84961599114).');
+        showToast('Số điện thoại chưa hợp lệ.');
+        phoneInput.focus();
+        return;
+      }
       const type = document.getElementById('modal-type').value;
       const need = document.getElementById('modal-need').value;
 
       closeSurveyModal();
-      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phone} trong 5-10 phút.`);
+      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phoneCheck.formatted} trong 5-10 phút.`);
       e.target.reset();
       showToast('Đã gửi yêu cầu khảo sát thành công!');
     }
@@ -2825,8 +2856,8 @@
     function toggleFaq(index) {
       const answer = document.getElementById(`faq-ans-${index}`);
       const icon = document.getElementById(`faq-icon-${index}`);
-      const button = answer.previousElementSibling;
       if (!answer || !icon) return;
+      const button = answer.previousElementSibling;
 
       const isHidden = answer.classList.contains('hidden');
 
@@ -2846,11 +2877,18 @@
     function handleLeadSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('lead-name').value.trim();
-      const phone = document.getElementById('lead-phone').value.trim();
+      const phoneInput = document.getElementById('lead-phone');
+      const phoneCheck = window.PcccTools.validateVnPhone(phoneInput.value);
+      if (!phoneCheck.ok) {
+        alert('Vui lòng nhập số điện thoại Việt Nam hợp lệ (VD: 0961599114 hoặc +84961599114).');
+        showToast('Số điện thoại chưa hợp lệ.');
+        phoneInput.focus();
+        return;
+      }
       const type = document.getElementById('lead-type').value;
       const need = document.getElementById('lead-need').value;
 
-      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng PCCC Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phone} trong 5-10 phút.`);
+      alert(`Cảm ơn Quý khách ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được chuyển tới Kỹ sư trưởng PCCC Hoàng Quân Phát. Kỹ sư sẽ liên hệ lại qua số ${phoneCheck.formatted} trong 5-10 phút.`);
       e.target.reset();
       showToast('Đã gửi yêu cầu khảo sát thành công!');
     }
@@ -2859,8 +2897,10 @@
       const toast = document.getElementById('toast-msg');
       document.getElementById('toast-text').textContent = text;
       toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
+        toastTimer = null;
       }, 3500);
     }
 
@@ -2915,8 +2955,8 @@
       const stepper = document.getElementById('stepper-buttons');
       [card, stepper].forEach(el => {
         if (el) {
-          el.addEventListener('mouseenter', () => { isPaused = true; });
-          el.addEventListener('mouseleave', () => { isPaused = false; });
+          el.addEventListener('mouseenter', () => { hoverPaused = true; });
+          el.addEventListener('mouseleave', () => { hoverPaused = false; });
         }
       });
     });
