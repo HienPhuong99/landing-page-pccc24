@@ -2,6 +2,16 @@
   publish = "."
 
 [[redirects]]
+  from = "/v4"
+  to = "/landing-v4.html"
+  status = 200
+
+[[redirects]]
+  from = "/landing-v4"
+  to = "/landing-v4.html"
+  status = 200
+
+[[redirects]]
   from = "/portal"
   to = "/portal.html"
   status = 200
@@ -44,5 +54,6 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    X-Frame-Options = "ALLOW-FROM *"
-    Access-Control-Allow-Origin = "*"
+    Content-Security-Policy = "frame-ancestors 'self' https://pccc24.com https://*.pccc24.com"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

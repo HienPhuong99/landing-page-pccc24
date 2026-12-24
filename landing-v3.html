@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thi Công PCCC Trọn Gói - Nhà Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA</title>
   <meta name="description" content="Nhà thầu PCCC Hoàng Quân Phát - 15+ năm kinh nghiệm tư vấn, thiết kế, thẩm duyệt & thi công hệ thống phòng cháy chữa cháy trọn gói theo đúng QCVN 10:2025/BCA và NĐ 105/2025. 300+ dự án đã nghiệm thu.">
+  <link rel="canonical" href="https://landing-page-pccc24.netlify.app/landing-v3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thi Công PCCC Trọn Gói - Nhà Thầu PCCC Hoàng Quân Phát | QCVN 10:2025/BCA">
+  <meta property="og:description" content="Tư vấn, thiết kế, thẩm duyệt & thi công hệ thống PCCC trọn gói theo đúng QCVN 10:2025/BCA và Nghị định 105/2025.">
+  <meta property="og:url" content="https://landing-page-pccc24.netlify.app/landing-v3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PCCC Hoàng Quân Phát",
+    "url": "https://landing-page-pccc24.netlify.app/landing-v3",
+    "telephone": "+84961599114",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "262 Đỗ Mười, Phường Tam Bình",
+      "addressLocality": "TP. Hồ Chí Minh",
+      "addressCountry": "VN"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -928,7 +948,7 @@
             Đăng Ký Khảo Sát & Nhận Báo Giá Thi Công PCCC
           </h3>
           <p class="text-xs sm:text-sm text-slate-600">
-            Kỹ sư PCCC Hoàng Quân Phát sẽ liên hệ lại trong 5 - 10 phút để tiếp nhận thông tin hoặc đến khảo sát tận nơi.
+            Kỹ sư PCCC Hoàng Quân Phát sẽ liên hệ lại trong 5 - 10 phút sau khi nhận tin Zalo hoặc cuộc gọi để tiếp nhận thông tin hoặc đến khảo sát tận nơi.
           </p>
         </div>
 
@@ -976,9 +996,10 @@
           </div>
 
           <button type="submit" class="w-full py-3.5 rounded-xl fire-gradient fire-gradient-hover text-white text-sm font-bold shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2">
-            <span>GỬI YÊU CẦU KHẢO SÁT & NHẬN BÁO GIÁ NGAY</span>
+            <span>TẠO YÊU CẦU KHẢO SÁT (ZALO / HOTLINE)</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
+          <div id="lead-handoff-box" hidden class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-xs space-y-2"></div>
         </form>
       </div>
 
@@ -1007,7 +1028,7 @@
             <li><strong>Địa chỉ trụ sở:</strong> 262 Đỗ Mười, Phường Tam Bình, Thành phố Hồ Chí Minh</li>
             <li><strong>Hotline Bán Hàng & Dự Án:</strong> <a href="tel:0961599114" class="text-red-400 font-bold hover:underline">0961.599.114</a></li>
             <li><strong>Email:</strong> <a href="mailto:hoangquanphatmkt@gmail.com" class="text-slate-300 hover:underline">hoangquanphatmkt@gmail.com</a></li>
-            <li><strong>Website chính thức:</strong> <a href="https://pccc24.com" target="_blank" class="text-slate-300 hover:underline">pccc24.com</a></li>
+            <li><strong>Website chính thức:</strong> <a href="https://pccc24.com" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:underline">pccc24.com</a></li>
             <li><strong>Pháp lý:</strong> Giấy phép kinh doanh PCCC từ 28/06/2011 • Chứng chỉ năng lực XD Hạng III</li>
           </ul>
         </div>
@@ -1068,8 +1089,7 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- 10. JAVASCRIPT ENGINE -->
-  <!-- ======================================================== -->
+  <script src="assets/pccc-tools.js"></script>
   <script>
     // 6-step details data with professional vector SVG icons
     const stepData = {
@@ -1119,7 +1139,10 @@
 
     let currentStep = 1;
     let autoPlayInterval = null;
-    let isPaused = false;
+    let manualPaused = false;
+    let hoverPaused = false;
+    const isEffectivelyPaused = () => manualPaused || hoverPaused;
+    let toastTimer = null;
     const STEP_DURATION = 5000; // 5 seconds per step
 
     function setStep(stepNum, manual = false) {
@@ -1148,8 +1171,8 @@
                 ${data.stepNum}
               </div>
               <div class="flex items-center gap-2 text-[11px] text-slate-400">
-                <span class="inline-block w-2 h-2 rounded-full ${isPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>
-                <span>${isPaused ? 'Đang tạm dừng (Rê chuột)' : 'Tự động chuyển tiếp (5s)'}</span>
+                <span class="inline-block w-2 h-2 rounded-full ${isEffectivelyPaused() ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}"></span>
+                <span>${manualPaused ? 'Đang tạm dừng' : (hoverPaused ? 'Đang tạm dừng (Rê chuột)' : 'Tự động chuyển tiếp (5s)')}</span>
               </div>
             </div>
             <h3 class="text-2xl font-black text-white">${data.title}</h3>
@@ -1164,7 +1187,7 @@
             <div class="text-sm font-bold text-white mt-1">Cam Kết Tiến Độ 100%</div>
             <div class="flex items-center gap-2 mt-4">
               <button type="button" onclick="prevStep()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700">◀ Trước</button>
-              <button type="button" onclick="toggleAutoPlay()" id="btn-toggle-play" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 font-bold">${isPaused ? '▶ Tiếp tục' : '⏸ Dừng'}</button>
+              <button type="button" onclick="toggleAutoPlay()" id="btn-toggle-play" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700 font-bold">${manualPaused ? '▶ Tiếp tục' : '⏸ Dừng'}</button>
               <button type="button" onclick="nextStep()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs border border-slate-700">Sau ▶</button>
             </div>
           </div>
@@ -1174,7 +1197,7 @@
       // Trigger progress bar animation
       setTimeout(() => {
         const bar = document.getElementById('step-progress-bar');
-        if (bar && !isPaused) {
+        if (bar && !isEffectivelyPaused()) {
           bar.style.width = '100%';
         }
       }, 50);
@@ -1197,7 +1220,7 @@
     function startAutoPlay() {
       stopAutoPlay();
       autoPlayInterval = setInterval(() => {
-        if (!isPaused) {
+        if (!isEffectivelyPaused()) {
           nextStep();
         }
       }, STEP_DURATION);
@@ -1216,7 +1239,7 @@
     }
 
     function toggleAutoPlay() {
-      isPaused = !isPaused;
+      manualPaused = !manualPaused;
       setStep(currentStep);
     }
 
@@ -1264,28 +1287,65 @@
       showToast(`Đã chuyển sang chế độ hiển thị: ${mode.toUpperCase()}`);
     }
 
+    let lastLeadSummary = '';
+    function copyLeadSummary(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép nội dung yêu cầu — hãy dán vào Zalo 0961.599.114.')).catch(() => showToast('Hãy sao chép nội dung thủ công.'));
+      } else {
+        showToast('Hãy sao chép nội dung thủ công.');
+      }
+    }
+
     function handleLeadSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('lead-name').value.trim();
-      const phone = document.getElementById('lead-phone').value.trim();
+      const phoneInput = document.getElementById('lead-phone');
+      const phoneCheck = window.PcccTools.validateVnPhone(phoneInput.value);
+      if (!phoneCheck.ok) {
+        alert('Vui lòng nhập số điện thoại Việt Nam hợp lệ (VD: 0961599114 hoặc +84961599114).');
+        showToast('Số điện thoại chưa hợp lệ.');
+        phoneInput.focus();
+        return;
+      }
       const type = document.getElementById('lead-type').value;
       const need = document.getElementById('lead-need').value;
-
-      alert(`Cảm ơn bạn ${name}!\nYêu cầu tư vấn "${need}" cho công trình "${type}" đã được gửi tới kỹ sư PCCC Hoàng Quân Phát. Chúng tôi sẽ gọi số ${phone} trong 5-10 phút.`);
-      e.target.reset();
-      showToast('Đã gửi yêu cầu khảo sát thành công!');
+      const noteEl = document.getElementById('lead-note');
+      lastLeadSummary = window.PcccTools.buildLeadSummaryText({
+        name, phone: phoneCheck.formatted, type, need, note: noteEl ? noteEl.value : '',
+      });
+      copyLeadSummary(lastLeadSummary);
+      const box = document.getElementById('lead-handoff-box');
+      if (box) {
+        box.hidden = false;
+        box.innerHTML = `<div class="font-bold text-amber-900">Trang tĩnh chưa nối máy chủ nhận form — thông tin vẫn được giữ nguyên.</div>
+          <pre class="whitespace-pre-wrap bg-white border border-amber-200 rounded-lg p-2 text-[11px]">${window.PcccTools.escHtml(lastLeadSummary)}</pre>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-copy-lead class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Sao chép nội dung</button>
+            <a href="https://zalo.me/0961599114" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Mở Zalo 0961.599.114</a>
+            <a href="tel:0961599114" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold">Gọi 0961.599.114</a>
+          </div>`;
+      }
+      showToast('Đã tạo nội dung yêu cầu — vui lòng gửi qua Zalo hoặc gọi hotline.');
     }
 
     function showToast(text) {
       const toast = document.getElementById('toast-msg');
       document.getElementById('toast-text').textContent = text;
       toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
+        toastTimer = null;
       }, 3000);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      const leadHandoff = document.getElementById('lead-handoff-box');
+      if (leadHandoff) {
+        leadHandoff.addEventListener('click', (e) => {
+          if (e.target.closest('[data-copy-lead]') && lastLeadSummary) copyLeadSummary(lastLeadSummary);
+        });
+      }
       setStep(1);
       startAutoPlay();
 
@@ -1295,8 +1355,8 @@
       
       [card, stepper].forEach(el => {
         if (el) {
-          el.addEventListener('mouseenter', () => { isPaused = true; });
-          el.addEventListener('mouseleave', () => { isPaused = false; });
+          el.addEventListener('mouseenter', () => { hoverPaused = true; });
+          el.addEventListener('mouseleave', () => { hoverPaused = false; });
         }
       });
     });

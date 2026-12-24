@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PCCC24 2.0 - Tổng Kho Thiết Bị PCCC Chính Hãng & Tra Cứu Quy Chuẩn QCVN 10:2025</title>
   <meta name="description" content="PCCC24.com - Thiết bị PCCC 100% tem kiểm định Bộ Công An. Tích hợp công cụ tra cứu quy chuẩn thiết kế PCCC theo Nghị định 105/2025 & QCVN 10:2025/BCA, tính toán dung tích nước và dự toán thiết bị.">
+  <link rel="canonical" href="https://landing-page-pccc24.netlify.app/landing-v2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PCCC24 2.0 - Tổng Kho Thiết Bị PCCC Chính Hãng & Tra Cứu Quy Chuẩn QCVN 10:2025">
+  <meta property="og:description" content="Công cụ tra cứu quy chuẩn PCCC theo Nghị định 105/2025 & QCVN 10:2025/BCA, tính toán bể nước, khí chữa cháy và dự toán thiết bị.">
+  <meta property="og:url" content="https://landing-page-pccc24.netlify.app/landing-v2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PCCC Hoàng Quân Phát",
+    "url": "https://landing-page-pccc24.netlify.app/landing-v2",
+    "telephone": "+84961599114",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "262 Đỗ Mười, Phường Tam Bình",
+      "addressLocality": "TP. Hồ Chí Minh",
+      "addressCountry": "VN"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -415,15 +435,15 @@
               <h4 class="font-bold text-amber-400 uppercase">1. Họng nước trong nhà (V_tn)</h4>
               <div>
                 <label class="block text-slate-400 mb-1">Số tia phun đồng thời:</label>
-                <input type="number" id="w-nuoc-tia" value="2" min="1" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-tia" value="2" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div>
                 <label class="block text-slate-400 mb-1">Lưu lượng mỗi tia (L/s):</label>
-                <input type="number" id="w-nuoc-q-tia" value="2.5" step="0.5" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-q-tia" value="2.5" min="0" step="0.5" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div>
                 <label class="block text-slate-400 mb-1">Thời gian duy trì (phút):</label>
-                <input type="number" id="w-nuoc-t-tn" value="60" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-t-tn" value="60" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div class="pt-2 border-t border-slate-800 font-bold text-slate-200">
                 V_tn: <span id="res-v-tn" class="text-amber-400 font-mono-code">18.0 m³</span>
@@ -435,11 +455,11 @@
               <h4 class="font-bold text-emerald-400 uppercase">2. Sprinkler Tự Động (V_sp)</h4>
               <div>
                 <label class="block text-slate-400 mb-1">Lưu lượng Sprinkler Q (L/s):</label>
-                <input type="number" id="w-nuoc-q-sp" value="30" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-q-sp" value="30" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div>
                 <label class="block text-slate-400 mb-1">Thời gian phun (phút):</label>
-                <input type="number" id="w-nuoc-t-sp" value="60" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-t-sp" value="60" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div class="pt-2 border-t border-slate-800 font-bold text-slate-200">
                 V_sp: <span id="res-v-sp" class="text-emerald-400 font-mono-code">108.0 m³</span>
@@ -451,11 +471,11 @@
               <h4 class="font-bold text-blue-400 uppercase">3. Trụ ngoài nhà (V_nn)</h4>
               <div>
                 <label class="block text-slate-400 mb-1">Lưu lượng ngoài nhà Q_nn (L/s):</label>
-                <input type="number" id="w-nuoc-q-nn" value="15" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-q-nn" value="15" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div>
                 <label class="block text-slate-400 mb-1">Thời gian duy trì (giờ):</label>
-                <input type="number" id="w-nuoc-t-nn" value="3" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                <input type="number" id="w-nuoc-t-nn" value="3" min="0" oninput="calcWaterTank()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
               </div>
               <div class="pt-2 border-t border-slate-800 font-bold text-slate-200">
                 V_nn: <span id="res-v-nn" class="text-blue-400 font-mono-code">162.0 m³</span>
@@ -499,15 +519,15 @@
               <div class="grid grid-cols-3 gap-2">
                 <div>
                   <label class="block text-slate-400 mb-1">Dài D (m):</label>
-                  <input type="number" id="gas-l" value="6" step="0.5" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                  <input type="number" id="gas-l" value="6" min="0" step="0.5" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
                 </div>
                 <div>
                   <label class="block text-slate-400 mb-1">Rộng R (m):</label>
-                  <input type="number" id="gas-w" value="4" step="0.5" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                  <input type="number" id="gas-w" value="4" min="0" step="0.5" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
                 </div>
                 <div>
                   <label class="block text-slate-400 mb-1">Cao C (m):</label>
-                  <input type="number" id="gas-h" value="3" step="0.1" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
+                  <input type="number" id="gas-h" value="3" min="0" step="0.1" oninput="calcGasSuppression()" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg p-2 font-mono-code font-bold">
                 </div>
               </div>
             </div>
@@ -1235,11 +1255,12 @@
       </div>
 
       <button onclick="submitCartOrder()" class="w-full py-3 rounded-xl fire-gradient fire-gradient-hover text-white text-xs font-bold shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2">
-        <span>Xác Nhận Đặt Hàng Ngay</span>
+        <span>Tạo Nội Dung Đơn Hàng (Zalo / Hotline)</span>
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </button>
+      <div id="order-handoff-box" hidden class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-[11px] space-y-2"></div>
       <p class="text-[10px] text-center text-slate-500">
-        Nhân viên PCCC24 sẽ gọi lại trong 5 phút để xác nhận đơn và kiểm tra tem kiểm định.
+        Trang tĩnh không tự gửi đơn lên máy chủ: hãy gửi nội dung qua Zalo hoặc gọi 0961.599.114 để xác nhận.
       </p>
     </div>
   </div>
@@ -1267,161 +1288,29 @@
   <!-- ======================================================== -->
   <!-- 11. JAVASCRIPT LOGIC & SCREENER ENGINE -->
   <!-- ======================================================== -->
+  <script src="assets/pccc-tools.js"></script>
   <script>
-    // State management
-    let cart = [];
-    let currentEstimatorType = 'house';
+    const CART_STORAGE_KEY = 'pccc24_cart_v2';
+    const Tools = window.PcccTools;
+    let toastTimer = null;
 
-    // ----------------------------------------------------
-    // SCREENER ENGINE (QCVN 10:2025/BCA & NĐ 105/2025/NĐ-CP)
-    // ----------------------------------------------------
-    const occDatabase = {
-      chungcu: {
-        name: 'Nhà chung cư, nhà ở nhiều căn hộ',
-        thamDuyet: (floors, height, area, vol, basements) => {
-          if (height >= 28 || floors >= 7 || vol >= 5000 || basements >= 1) {
-            return { required: true, note: 'Bắt buộc thẩm định thiết kế (NĐ 105/2025/NĐ-CP Phụ lục III: Nhà ở ≥ 7 tầng hoặc V ≥ 5.000 m³ hoặc có từ 1 tầng hầm).' };
-          }
-          return { required: false, note: 'Thuộc diện quản lý cơ sở nhưng không bắt buộc thẩm định thiết kế theo Phụ lục III NĐ 105/2025.' };
-        },
-        baoChay: (floors, height, area, vol, basements) => {
-          if (height >= 28 || floors >= 5 || vol >= 3000 || basements >= 1) {
-            return { type: 'BẮT BUỘC TOÀN BỘ', badge: 'bg-red-100 text-red-700', note: 'QCVN 10:2025 Phụ lục A: Báo cháy tự động toàn công trình, liên động chuông còi báo động.' };
-          }
-          return { type: 'BÁO KHÓI ĐỘC LẬP', badge: 'bg-amber-100 text-amber-800', note: 'Trang bị đầu báo khói độc lập không dây từng phòng theo TCVN 3890.' };
-        },
-        sprinkler: (floors, height, area, vol, basements) => {
-          if (height >= 28 || basements >= 1 || (floors >= 5 && area >= 1000)) {
-            return { required: true, note: 'QCVN 10:2025 Phụ lục B: Bắt buộc chữa cháy tự động Sprinkler toàn bộ các tầng và tầng hầm.' };
-          }
-          return { required: false, note: 'Chưa thuộc diện bắt buộc lắp sprinkler tự động toàn nhà.' };
-        },
-        hongNuoc: (floors, height, area, vol) => {
-          if (height >= 15 || floors >= 5 || vol >= 2500) {
-            return 'Bắt buộc: 01 - 02 họng nước vách tường D50 (2 x 2.5 L/s) theo QCVN 06:2022 Bảng 11';
-          }
-          return 'Khuyến khích trang bị tủ cuộn vòi D50';
-        }
-      },
-      khachsan: {
-        name: 'Khách sạn, nhà nghỉ, nhà khách',
-        thamDuyet: (floors, height, area, vol, basements) => {
-          if (height >= 15 || floors >= 5 || vol >= 1500 || basements >= 1) {
-            return { required: true, note: 'Bắt buộc thẩm định thiết kế (NĐ 105/2025 Phụ lục III: Cơ sở lưu trú ≥ 5 tầng hoặc V ≥ 1.500 m³).' };
-          }
-          return { required: false, note: 'Cơ sở quy mô nhỏ dưới ngưỡng Phụ lục III NĐ 105/2025.' };
-        },
-        baoChay: (floors, height, area, vol, basements) => {
-          if (floors >= 3 || vol >= 1000 || basements >= 1) {
-            return { type: 'BẮT BUỘC TOÀN BỘ', badge: 'bg-red-100 text-red-700', note: 'QCVN 10:2025 Phụ lục A: Hệ thống báo cháy tự động địa chỉ/thường.' };
-          }
-          return { type: 'BÁO KHÓI ĐỘC LẬP', badge: 'bg-amber-100 text-amber-800', note: 'Báo khói tại phòng ngủ và hành lang thoát nạn.' };
-        },
-        sprinkler: (floors, height, area, vol, basements) => {
-          if (height >= 25 || floors >= 5 || area >= 1000 || basements >= 1) {
-            return { required: true, note: 'QCVN 10:2025 Phụ lục B: Bắt buộc Sprinkler tự động.' };
-          }
-          return { required: false, note: 'Chưa bắt buộc hệ thống Sprinkler tự động.' };
-        },
-        hongNuoc: (floors, height, area, vol) => {
-          return 'Bắt buộc: Họng nước trong nhà 2 x 2.5 L/s theo QCVN 06:2022 Bảng 11';
-        }
-      },
-      karaoke: {
-        name: 'Karaoke, vũ trường, quán bar',
-        thamDuyet: (floors, height, area, vol, basements) => {
-          return { required: true, note: 'BẮT BUỘC 100% THẨM ĐỊNH THIẾT KẾ: Cơ sở kinh doanh dịch vụ karaoke, vũ trường thuộc mọi quy mô theo NĐ 105/2025.' };
-        },
-        baoChay: (floors, height, area, vol, basements) => {
-          return { type: 'BẮT BUỘC LIÊN ĐỘNG', badge: 'bg-red-100 text-red-700', note: 'Báo cháy tự động liên động ngắt hệ thống âm thanh, ánh sáng theo QCVN 10:2025.' };
-        },
-        sprinkler: (floors, height, area, vol, basements) => {
-          return { required: true, note: 'Bắt buộc Sprinkler dập cháy tự động từng phòng và hành lang.' };
-        },
-        hongNuoc: (floors, height, area, vol) => {
-          return 'Bắt buộc: 02 họng nước chữa cháy vách tường D50';
-        }
-      },
-      vanphong: {
-        name: 'Trụ sở cơ quan, nhà làm việc, văn phòng',
-        thamDuyet: (floors, height, area, vol, basements) => {
-          if (height >= 28 || floors >= 7 || vol >= 5000 || basements >= 1) {
-            return { required: true, note: 'Bắt buộc thẩm định thiết kế (NĐ 105/2025 Phụ lục III: Nhà làm việc ≥ 7 tầng hoặc V ≥ 5.000 m³).' };
-          }
-          return { required: false, note: 'Không thuộc diện bắt buộc thẩm định thiết kế.' };
-        },
-        baoChay: (floors, height, area, vol, basements) => {
-          if (floors >= 5 || vol >= 3000 || basements >= 1) {
-            return { type: 'BẮT BUỘC TOÀN BỘ', badge: 'bg-red-100 text-red-700', note: 'QCVN 10:2025 Phụ lục A: Báo cháy tự động.' };
-          }
-          return { type: 'BÁO KHÓI ĐỘC LẬP', badge: 'bg-amber-100 text-amber-800', note: 'Báo khói tại phòng làm việc và hành lang.' };
-        },
-        sprinkler: (floors, height, area, vol, basements) => {
-          if (height >= 28 || basements >= 1) {
-            return { required: true, note: 'QCVN 10:2025 Phụ lục B: Bắt buộc Sprinkler tự động.' };
-          }
-          return { required: false, note: 'Chưa bắt buộc sprinkler tự động toàn nhà.' };
-        },
-        hongNuoc: (floors, height, area, vol) => {
-          if (floors >= 5 || vol >= 2500) return 'Bắt buộc: Họng nước trong nhà 1 - 2 tia (2.5 L/s)';
-          return 'Khuyến khích trang bị tủ vòi chữa cháy';
-        }
-      },
-      tttm: {
-        name: 'Trung tâm thương mại, siêu thị, chợ',
-        thamDuyet: (floors, height, area, vol, basements) => {
-          if (floors >= 3 || vol >= 1500 || area >= 500 || basements >= 1) {
-            return { required: true, note: 'Bắt buộc thẩm định thiết kế theo NĐ 105/2025.' };
-          }
-          return { required: false, note: 'Cửa hàng nhỏ lẻ không thuộc diện bắt buộc thẩm định.' };
-        },
-        baoChay: (floors, height, area, vol, basements) => {
-          return { type: 'BẮT BUỘC TOÀN BỘ', badge: 'bg-red-100 text-red-700', note: 'QCVN 10:2025: Báo cháy tự động.' };
-        },
-        sprinkler: (floors, height, area, vol, basements) => {
-          if (area >= 500 || floors >= 3 || basements >= 1) {
-            return { required: true, note: 'QCVN 10:2025: Bắt buộc Sprinkler tự động.' };
-          }
-          return { required: false, note: 'Chưa bắt buộc sprinkler.' };
-        },
-        hongNuoc: () => 'Bắt buộc: Họng nước chữa cháy trong nhà (2 x 2.5 L/s)'
-      },
-      benhvien: {
-        name: 'Bệnh viện, phòng khám, cơ sở y tế',
-        thamDuyet: () => ({ required: true, note: 'Bắt buộc thẩm định thiết kế: Cơ sở khám chữa bệnh có giường bệnh hoặc ≥ 3 tầng (NĐ 105/2025).' }),
-        baoChay: () => ({ type: 'BẮT BUỘC ĐỊA CHỈ', badge: 'bg-red-100 text-red-700', note: 'Hệ thống báo cháy địa chỉ chính xác phòng bệnh.' }),
-        sprinkler: (f, h, a, v, b) => ({ required: (h >= 15 || f >= 3 || b >= 1), note: 'Sprinkler bắt buộc theo QCVN 10:2025.' }),
-        hongNuoc: () => 'Bắt buộc: Họng nước trong nhà 2 tia x 2.5 L/s'
-      },
-      truonghoc: {
-        name: 'Trường học, cơ sở giáo dục, mầm non',
-        thamDuyet: (f, h, a, v) => ({ required: (f >= 3 || v >= 3000), note: 'Thẩm định thiết kế: Trường học ≥ 3 tầng hoặc khối tích ≥ 3.000 m³.' }),
-        baoChay: (f) => ({ type: f >= 3 ? 'BẮT BUỘC' : 'BÁO KHÓI ĐỘC LẬP', badge: 'bg-red-100 text-red-700', note: 'Báo cháy hành lang và phòng chức năng.' }),
-        sprinkler: () => ({ required: false, note: 'Theo diện tích phòng thí nghiệm / thư viện chuyên biệt.' }),
-        hongNuoc: () => 'Họng nước trong nhà theo quy mô'
-      },
-      nhaxuong: {
-        name: 'Nhà xưởng sản xuất công nghiệp',
-        thamDuyet: (f, h, a, v) => ({ required: (a >= 1000 || v >= 5000), note: 'Bắt buộc thẩm duyệt: Nhà xưởng hạng C/D diện tích ≥ 1.000 m² hoặc V ≥ 5.000 m³.' }),
-        baoChay: () => ({ type: 'BẮT BUỘC TOÀN XƯỞNG', badge: 'bg-red-100 text-red-700', note: 'Báo cháy beam quang hồng ngoại hoặc đầu báo nhiệt/khói.' }),
-        sprinkler: (f, h, a) => ({ required: (a >= 1000), note: 'Sprinkler tự động cho nhà xưởng hạng C theo QCVN 10:2025.' }),
-        hongNuoc: () => 'Bắt buộc: Họng nước vách tường D50/D65 (2 x 5 L/s) & Trụ ngoài nhà'
-      },
-      khohang: {
-        name: 'Kho hàng hóa, logistics',
-        thamDuyet: (f, h, a, v) => ({ required: (a >= 1000 || v >= 3000), note: 'Bắt buộc thẩm duyệt: Kho hàng hóa cháy được ≥ 1.000 m².' }),
-        baoChay: () => ({ type: 'BẮT BUỘC', badge: 'bg-red-100 text-red-700', note: 'Báo cháy tự động toàn kho.' }),
-        sprinkler: (f, h, a) => ({ required: (a >= 500), note: 'Kho kệ cao >5.5m áp dụng TCVN 14496:2025.' }),
-        hongNuoc: () => 'Bắt buộc: Họng nước trong nhà + Cấp nước ngoài nhà'
-      },
-      gara: {
-        name: 'Nhà để xe, gara ô tô',
-        thamDuyet: (f, h, a, v, b) => ({ required: (b >= 1 || f >= 2 || a >= 500), note: 'Bắt buộc thẩm duyệt PCCC theo NĐ 105/2025.' }),
-        baoChay: () => ({ type: 'BẮT BUỘC', badge: 'bg-red-100 text-red-700', note: 'Báo cháy đầu báo nhiệt/khói.' }),
-        sprinkler: () => ({ required: true, note: 'Bắt buộc Sprinkler tự động hoặc hệ bọt dập xăng dầu.' }),
-        hongNuoc: () => 'Bắt buộc: Họng nước D50 (2 x 2.5 L/s)'
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        return raw ? Tools.sanitizeCart(JSON.parse(raw)) : [];
+      } catch {
+        return [];
       }
-    };
+    }
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch {}
+    }
+
+    // State management
+    let cart = loadCart();
+    let currentEstimatorType = 'house';
 
     function switchScreenerTab(tabId) {
       document.querySelectorAll('.screener-tab-btn').forEach(btn => {
@@ -1436,8 +1325,8 @@
     }
 
     function autoCalcTotalArea() {
-      const floors = parseInt(document.getElementById('sc-floors').value) || 1;
-      const floorArea = parseFloat(document.getElementById('sc-area-floor').value) || 100;
+      const floors = Math.max(1, Math.round(Tools.parseNonNegNumber(document.getElementById('sc-floors').value, 1)));
+      const floorArea = Math.max(1, Tools.parseNonNegNumber(document.getElementById('sc-area-floor').value, 100));
       const total = floors * floorArea;
       document.getElementById('sc-total-area').value = total;
       document.getElementById('sc-volume').value = Math.round(total * 3.2);
@@ -1445,22 +1334,22 @@
     }
 
     function runPcccScreener() {
-      const occKey = document.getElementById('sc-occ').value;
-      const floors = parseInt(document.getElementById('sc-floors').value) || 1;
-      const basements = parseInt(document.getElementById('sc-basements').value) || 0;
-      const height = parseFloat(document.getElementById('sc-height').value) || 15;
-      const totalArea = parseFloat(document.getElementById('sc-total-area').value) || 500;
-      const volume = parseFloat(document.getElementById('sc-volume').value) || 1500;
+      const res = Tools.evaluatePcccScreener({
+        occKey: document.getElementById('sc-occ').value,
+        floors: document.getElementById('sc-floors').value,
+        basements: document.getElementById('sc-basements').value,
+        height: document.getElementById('sc-height').value,
+        totalArea: document.getElementById('sc-total-area').value,
+        volume: document.getElementById('sc-volume').value,
+      });
+      if (!res) return;
 
-      const occData = occDatabase[occKey];
-      if (!occData) return;
+      document.getElementById('res-occ-name').textContent = res.name;
 
-      document.getElementById('res-occ-name').textContent = occData.name;
-
-      const td = occData.thamDuyet(floors, height, totalArea, volume, basements);
-      const bc = occData.baoChay(floors, height, totalArea, volume, basements);
-      const sp = occData.sprinkler(floors, height, totalArea, volume, basements);
-      const hn = occData.hongNuoc(floors, height, totalArea, volume);
+      const td = res.thamDuyet;
+      const bc = res.baoChay;
+      const sp = res.sprinkler;
+      const hn = res.hongNuoc;
 
       const stampBadge = document.getElementById('res-stamp-badge');
       if (td.required) {
@@ -1471,10 +1360,6 @@
         stampBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-100 text-emerald-700 border border-emerald-200';
       }
 
-      // Estimate Extinguishers: 1 bình 4kg / 50-75m2
-      const numExtinguishers = Math.max(2, Math.ceil(totalArea / 60));
-      const numCo2 = Math.max(1, Math.ceil(totalArea / 150));
-
       const html = `
         <!-- Item 1: Thẩm duyệt -->
         <div class="p-3 rounded-xl ${td.required ? 'bg-red-50 border border-red-200' : 'bg-slate-50 border border-slate-200'}">
@@ -1482,16 +1367,16 @@
             <span>1. Diện thẩm định thiết kế (NĐ 105/2025):</span>
             <span class="font-bold ${td.required ? 'text-red-600' : 'text-emerald-600'}">${td.required ? 'BẮT BUỘC' : 'KHÔNG BẮT BUỘC'}</span>
           </div>
-          <p class="text-[11px] text-slate-600 mt-1">${td.note}</p>
+          <p class="text-[11px] text-slate-600 mt-1">${Tools.escHtml(td.note)}</p>
         </div>
 
         <!-- Item 2: Báo cháy -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="font-bold text-slate-900 flex items-center justify-between">
             <span>2. Báo cháy tự động (QCVN 10:2025):</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${bc.badge}">${bc.type}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold ${bc.badge}">${Tools.escHtml(bc.type)}</span>
           </div>
-          <p class="text-[11px] text-slate-600 mt-1">${bc.note}</p>
+          <p class="text-[11px] text-slate-600 mt-1">${Tools.escHtml(bc.note)}</p>
         </div>
 
         <!-- Item 3: Sprinkler -->
@@ -1500,21 +1385,21 @@
             <span>3. Chữa cháy tự động Sprinkler:</span>
             <span class="font-bold ${sp.required ? 'text-red-600' : 'text-slate-500'}">${sp.required ? 'BẮT BUỘC' : 'CHƯA BẮT BUỘC'}</span>
           </div>
-          <p class="text-[11px] text-slate-600 mt-1">${sp.note}</p>
+          <p class="text-[11px] text-slate-600 mt-1">${Tools.escHtml(sp.note)}</p>
         </div>
 
         <!-- Item 4: Họng nước -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="font-bold text-slate-900">4. Họng nước chữa cháy trong nhà:</div>
-          <p class="text-[11px] text-slate-600 mt-0.5">${hn}</p>
+          <p class="text-[11px] text-slate-600 mt-0.5">${Tools.escHtml(hn)}</p>
         </div>
 
         <!-- Item 5: Bình chữa cháy xách tay -->
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
           <div class="font-bold text-amber-900">5. Định mức trang bị bình chữa cháy (TCVN 7435-1):</div>
           <div class="text-[11px] text-slate-700 mt-1 space-y-0.5">
-            <div>• Tối thiểu <strong>${numExtinguishers} bình bột ABC 4kg MFZL4</strong> (Tem BCA)</div>
-            <div>• Tối thiểu <strong>${numCo2} bình khí CO2 3kg MT3</strong> cho phòng điện / máy tính</div>
+            <div>• Tối thiểu <strong>${res.extinguishers.abc4kg} bình bột ABC 4kg MFZL4</strong> (Tem BCA)</div>
+            <div>• Tối thiểu <strong>${res.extinguishers.co2_3kg} bình khí CO2 3kg MT3</strong> cho phòng điện / máy tính</div>
             <div>• Khoảng cách di chuyển đến bình: ≤ 20m</div>
           </div>
         </div>
@@ -1525,109 +1410,37 @@
 
     // Water Tank Calculator
     function calcWaterTank() {
-      const tia = parseInt(document.getElementById('w-nuoc-tia').value) || 2;
-      const qTia = parseFloat(document.getElementById('w-nuoc-q-tia').value) || 2.5;
-      const tTn = parseFloat(document.getElementById('w-nuoc-t-tn').value) || 60;
+      const r = Tools.calculateWaterTank({
+        tia: document.getElementById('w-nuoc-tia').value,
+        qTia: document.getElementById('w-nuoc-q-tia').value,
+        tTn: document.getElementById('w-nuoc-t-tn').value,
+        qSp: document.getElementById('w-nuoc-q-sp').value,
+        tSp: document.getElementById('w-nuoc-t-sp').value,
+        qNn: document.getElementById('w-nuoc-q-nn').value,
+        tNn: document.getElementById('w-nuoc-t-nn').value,
+      });
 
-      const qSp = parseFloat(document.getElementById('w-nuoc-q-sp').value) || 30;
-      const tSp = parseFloat(document.getElementById('w-nuoc-t-sp').value) || 60;
-
-      const qNn = parseFloat(document.getElementById('w-nuoc-q-nn').value) || 15;
-      const tNn = parseFloat(document.getElementById('w-nuoc-t-nn').value) || 3;
-
-      const vTn = (tia * qTia * tTn * 60) / 1000;
-      const vSp = (qSp * tSp * 60) / 1000;
-      const vNn = (qNn * tNn * 3600) / 1000;
-      const vTong = vTn + vSp + vNn;
-
-      document.getElementById('res-v-tn').textContent = `${vTn.toFixed(1)} m³`;
-      document.getElementById('res-v-sp').textContent = `${vSp.toFixed(1)} m³`;
-      document.getElementById('res-v-nn').textContent = `${vNn.toFixed(1)} m³`;
-      document.getElementById('res-v-tong').innerHTML = `${vTong.toFixed(1)} m³ <span class="text-sm font-normal text-slate-300">(= ${(vTong * 1000).toLocaleString('vi-VN')} Lít)</span>`;
+      document.getElementById('res-v-tn').textContent = `${r.vTn.toFixed(1)} m³`;
+      document.getElementById('res-v-sp').textContent = `${r.vSp.toFixed(1)} m³`;
+      document.getElementById('res-v-nn').textContent = `${r.vNn.toFixed(1)} m³`;
+      document.getElementById('res-v-tong').innerHTML = `${r.vTong.toFixed(1)} m³ <span class="text-sm font-normal text-slate-300">(= ${r.liters.toLocaleString('vi-VN')} Lít)</span>`;
     }
 
     // Gas suppression calculator
     function calcGasSuppression() {
-      const type = document.getElementById('gas-type').value;
-      const l = parseFloat(document.getElementById('gas-l').value) || 6;
-      const w = parseFloat(document.getElementById('gas-w').value) || 4;
-      const h = parseFloat(document.getElementById('gas-h').value) || 3;
-      const v = l * w * h;
+      const r = Tools.calculateGasSuppression({
+        type: document.getElementById('gas-type').value,
+        length: document.getElementById('gas-l').value,
+        width: document.getElementById('gas-w').value,
+        height: document.getElementById('gas-h').value,
+      });
 
-      const factors = {
-        fm200: { density: 0.627, bottle: 'bình FM200 70L' },
-        co2: { density: 0.70, bottle: 'cụm 2 bình CO2 45kg' },
-        solkhi: { density: 0.10, bottle: 'cụm máy Sol-khí Aerosol 7.5kg' },
-        novec: { density: 0.785, bottle: 'bình Novec 1230 80L' }
-      };
-
-      const factor = factors[type];
-      const mass = v * factor.density;
-
-      document.getElementById('gas-volume-val').textContent = `${v.toFixed(1)} m³`;
-      document.getElementById('gas-mass-val').textContent = `${mass.toFixed(2)} kg`;
-      document.getElementById('gas-bottle-suggest').textContent = `Khuyến nghị trang bị: ${Math.ceil(mass / (factor.density * 60))} ${factor.bottle}`;
+      document.getElementById('gas-volume-val').textContent = `${r.volume.toFixed(1)} m³`;
+      document.getElementById('gas-mass-val').textContent = `${r.mass.toFixed(2)} kg`;
+      document.getElementById('gas-bottle-suggest').textContent = r.bottles > 0
+        ? `Khuyến nghị trang bị: ${r.bottles} ${r.bottleLabel}`
+        : 'Nhập kích thước phòng > 0 để tính số bình khuyến nghị';
     }
-
-    // ----------------------------------------------------
-    // ESTIMATOR (TCVN 3890 - HỘ GIA ĐÌNH & DOANH NGHIỆP)
-    // ----------------------------------------------------
-    const estimatorRules = {
-      house: {
-        title: 'Gói An Toàn Nhà Phố / Chung Cư',
-        calculate: (area, floors) => {
-          const abc4kg = Math.max(1, Math.ceil(area / 60)) * floors;
-          const smokeAlarms = Math.max(1, Math.ceil(area / 70)) * floors;
-          const masks = Math.max(2, floors * 2);
-          return [
-            { id: 'mfzl4', name: 'Bình Bột Chữa Cháy ABC 4kg MFZL4', qty: abc4kg, price: 280000 },
-            { id: 'smoke_sensor', name: 'Đầu Báo Khói Độc Lập Không Dây', qty: smokeAlarms, price: 245000 },
-            { id: 'mask_tzl30', name: 'Mặt Nạ Phòng Độc Lọc Khói TZL30', qty: masks, price: 135000 }
-          ];
-        }
-      },
-      office: {
-        title: 'Gói Chuẩn Văn Phòng & Cửa Hàng',
-        calculate: (area, floors) => {
-          const abc4kg = Math.max(1, Math.ceil(area / 50)) * floors;
-          const co2 = Math.max(1, Math.ceil(area / 100)) * floors;
-          const smokeAlarms = Math.max(1, Math.ceil(area / 60)) * floors;
-          return [
-            { id: 'mfzl4', name: 'Bình Bột Chữa Cháy ABC 4kg MFZL4', qty: abc4kg, price: 280000 },
-            { id: 'mt3', name: 'Bình Khí Chữa Cháy CO2 3kg MT3', qty: co2, price: 390000 },
-            { id: 'smoke_sensor', name: 'Đầu Báo Khói Độc Lập', qty: smokeAlarms, price: 245000 }
-          ];
-        }
-      },
-      restaurant: {
-        title: 'Gói Nhà Hàng & Bếp Ăn Khách Sạn',
-        calculate: (area, floors) => {
-          const abc4kg = Math.max(2, Math.ceil(area / 50)) * floors;
-          const co2 = Math.max(2, Math.ceil(area / 80)) * floors;
-          const masks = Math.max(4, floors * 2);
-          return [
-            { id: 'mfzl4', name: 'Bình Bột Chữa Cháy ABC 4kg MFZL4', qty: abc4kg, price: 280000 },
-            { id: 'mt3', name: 'Bình Khí Chữa Cháy CO2 3kg MT3', qty: co2, price: 390000 },
-            { id: 'mask_tzl30', name: 'Mặt Nạ Thoát Hiểm TZL30', qty: masks, price: 135000 }
-          ];
-        }
-      },
-      factory: {
-        title: 'Gói Nhà Xưởng & Kho Hàng Tiêu Chuẩn',
-        calculate: (area, floors) => {
-          const abc4kg = Math.max(4, Math.ceil(area / 40)) * floors;
-          const co2 = Math.max(2, Math.ceil(area / 100)) * floors;
-          const cabinet = Math.max(2, Math.ceil(area / 150)) * floors;
-          const hose = Math.max(1, Math.ceil(area / 200)) * floors;
-          return [
-            { id: 'mfzl4', name: 'Bình Bột Chữa Cháy ABC 4kg MFZL4', qty: abc4kg, price: 280000 },
-            { id: 'mt3', name: 'Bình Khí Chữa Cháy CO2 3kg MT3', qty: co2, price: 390000 },
-            { id: 'cabinet', name: 'Tủ Đựng Thiết Bị PCCC Trong Nhà', qty: cabinet, price: 320000 },
-            { id: 'hose_d50', name: 'Cuộn Vòi Chữa Cháy D50 Kèm Khớp Nối', qty: hose, price: 520000 }
-          ];
-        }
-      }
-    };
 
     function setEstimatorType(type) {
       currentEstimatorType = type;
@@ -1644,43 +1457,41 @@
     }
 
     function updateEstimator() {
-      const area = parseInt(document.getElementById('area-slider').value);
-      const floors = parseInt(document.getElementById('floors-slider').value);
+      const area = Math.max(1, Math.round(Tools.parseNonNegNumber(document.getElementById('area-slider').value, 80)));
+      const floors = Math.max(1, Math.round(Tools.parseNonNegNumber(document.getElementById('floors-slider').value, 1)));
       document.getElementById('area-val').textContent = area;
       document.getElementById('floors-val').textContent = floors;
 
-      const rule = estimatorRules[currentEstimatorType];
-      document.getElementById('suggestion-title').textContent = rule.title;
+      const est = Tools.calculateEstimator(currentEstimatorType, area, floors);
+      document.getElementById('suggestion-title').textContent = est.title;
 
-      const items = rule.calculate(area, floors);
       let html = '';
-      let total = 0;
-
-      items.forEach(item => {
+      est.items.forEach(item => {
         const itemTotal = item.qty * item.price;
-        total += itemTotal;
         html += `
           <div class="flex items-center justify-between py-1.5 border-b border-slate-700/50">
-            <span class="text-slate-200">${item.name} <strong class="text-amber-400">x${item.qty}</strong></span>
+            <span class="text-slate-200">${Tools.escHtml(item.name)} <strong class="text-amber-400">x${item.qty}</strong></span>
             <span class="font-bold text-slate-300">${itemTotal.toLocaleString('vi-VN')} đ</span>
           </div>
         `;
       });
 
       document.getElementById('estimated-items').innerHTML = html;
-      document.getElementById('estimated-total-price').textContent = `${total.toLocaleString('vi-VN')} đ`;
+      document.getElementById('estimated-total-price').textContent = `${est.total.toLocaleString('vi-VN')} đ`;
     }
 
     function addEstimatorToCart() {
-      const area = parseInt(document.getElementById('area-slider').value);
-      const floors = parseInt(document.getElementById('floors-slider').value);
-      const items = estimatorRules[currentEstimatorType].calculate(area, floors);
+      const est = Tools.calculateEstimator(
+        currentEstimatorType,
+        document.getElementById('area-slider').value,
+        document.getElementById('floors-slider').value
+      );
 
-      items.forEach(item => {
+      est.items.forEach(item => {
         addToCart({ id: item.id, name: item.name, price: item.price, qty: item.qty }, false);
       });
 
-      showToast(`Đã thêm toàn bộ ${items.length} hạng mục dự toán vào giỏ hàng!`);
+      showToast(`Đã thêm toàn bộ ${est.items.length} hạng mục dự toán vào giỏ hàng!`);
       toggleCartDrawer(true);
     }
 
@@ -1688,25 +1499,17 @@
     // CART MANAGEMENT
     // ----------------------------------------------------
     function addToCart(product, notify = true) {
-      const existing = cart.find(item => item.id === product.id);
-      if (existing) {
-        existing.qty += (product.qty || 1);
-      } else {
-        cart.push({ ...product, qty: product.qty || 1 });
-      }
+      cart = Tools.upsertCart(cart, product);
+      saveCart();
       renderCart();
-      if (notify) {
+      if (notify && product && product.name) {
         showToast(`Đã thêm "${product.name}" vào giỏ hàng!`);
       }
     }
 
     function updateCartQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
+      cart = Tools.updateCartItemQty(cart, id, delta);
+      saveCart();
       renderCart();
     }
 
@@ -1715,11 +1518,10 @@
       const counter = document.getElementById('cart-counter');
       const drawerTotal = document.getElementById('cart-drawer-total');
 
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-
-      counter.textContent = totalItems;
-      drawerTotal.textContent = `${totalPrice.toLocaleString('vi-VN')} đ`;
+      const summary = Tools.summarizeCart(cart);
+      counter.textContent = summary.totalItems;
+      drawerTotal.textContent = `${summary.totalPrice.toLocaleString('vi-VN')} đ`;
+      clearOrderHandoff();
 
       if (cart.length === 0) {
         container.innerHTML = `
@@ -1733,16 +1535,18 @@
 
       let html = '';
       cart.forEach(item => {
+        const safeId = Tools.escHtml(item.id);
+        const safeName = Tools.escHtml(item.name);
         html += `
           <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
             <div class="flex-1">
-              <h4 class="text-xs font-bold text-slate-900 leading-snug">${item.name}</h4>
+              <h4 class="text-xs font-bold text-slate-900 leading-snug">${safeName}</h4>
               <div class="text-xs font-black text-red-600 mt-1">${(item.price * item.qty).toLocaleString('vi-VN')} đ</div>
             </div>
             <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-lg p-1">
-              <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
+              <button type="button" data-cart-id="${safeId}" data-cart-delta="-1" aria-label="Giảm số lượng ${safeName}" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">-</button>
               <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-              <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
+              <button type="button" data-cart-id="${safeId}" data-cart-delta="1" aria-label="Tăng số lượng ${safeName}" class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold">+</button>
             </div>
           </div>
         `;
@@ -1763,22 +1567,52 @@
       }
     }
 
+    let lastOrderSummary = '';
+    function clearOrderHandoff() {
+      lastOrderSummary = '';
+      const box = document.getElementById('order-handoff-box');
+      if (box) {
+        box.hidden = true;
+        box.innerHTML = '';
+      }
+    }
+    function copyTextSafe(text, okMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('Hãy chọn và sao chép nội dung thủ công.'));
+      } else {
+        showToast('Hãy chọn và sao chép nội dung thủ công.');
+      }
+    }
+
     function submitCartOrder() {
       if (cart.length === 0) {
-        alert('Giỏ hàng trống! Vui lòng chọn sản phẩm trước khi đặt hàng.');
+        alert('Giỏ hàng trống! Vui lòng chọn sản phẩm trước khi tạo đơn hàng.');
         return;
       }
-      const phone = document.getElementById('order-phone').value.trim();
-      if (!phone) {
-        alert('Vui lòng nhập số điện thoại để nhân viên PCCC24 liên hệ xác nhận đơn.');
-        document.getElementById('order-phone').focus();
+      const phoneInput = document.getElementById('order-phone');
+      const addrInput = document.getElementById('order-address');
+      const check = Tools.validateVnPhone(phoneInput.value);
+      if (!check.ok) {
+        alert('Vui lòng nhập số điện thoại Việt Nam hợp lệ (VD: 0961599114 hoặc +84961599114).');
+        showToast('Số điện thoại chưa hợp lệ.');
+        phoneInput.focus();
         return;
       }
 
-      alert(`Cảm ơn bạn! Đơn hàng gồm ${cart.length} loại thiết bị đã được gửi thành công. Nhân viên PCCC24 sẽ gọi số ${phone} trong 5 phút để xác nhận giao hàng.`);
-      cart = [];
-      renderCart();
-      toggleCartDrawer(false);
+      lastOrderSummary = Tools.buildOrderSummaryText(cart, check.formatted, addrInput ? addrInput.value : '');
+      copyTextSafe(lastOrderSummary, 'Đã sao chép đơn hàng — hãy dán vào Zalo 0961.599.114.');
+      const box = document.getElementById('order-handoff-box');
+      if (box) {
+        box.hidden = false;
+        box.innerHTML = `<div class="font-bold text-amber-900">Trang này chưa nối máy chủ nhận đơn — giỏ hàng vẫn được giữ nguyên.</div>
+          <pre class="whitespace-pre-wrap bg-white border border-amber-200 rounded-lg p-2 text-[10px] max-h-32 overflow-y-auto">${Tools.escHtml(lastOrderSummary)}</pre>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-copy-order class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white font-bold">Sao chép đơn</button>
+            <a href="https://zalo.me/0961599114" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Mở Zalo gửi đơn</a>
+            <a href="tel:0961599114" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white font-bold">Gọi 0961.599.114</a>
+          </div>`;
+      }
+      showToast('Đã tạo nội dung đơn hàng (giỏ hàng vẫn giữ nguyên).');
     }
 
     function filterProducts(category) {
@@ -1819,13 +1653,35 @@
       const toast = document.getElementById('toast-msg');
       document.getElementById('toast-text').textContent = text;
       toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
+        toastTimer = null;
       }, 3000);
     }
 
     // Init on load
     document.addEventListener('DOMContentLoaded', () => {
+      const cartContainer = document.getElementById('cart-items-container');
+      if (cartContainer) {
+        cartContainer.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cart-id][data-cart-delta]');
+          if (!btn) return;
+          updateCartQty(btn.getAttribute('data-cart-id'), Number(btn.getAttribute('data-cart-delta')));
+        });
+      }
+      const handoffBox = document.getElementById('order-handoff-box');
+      if (handoffBox) {
+        handoffBox.addEventListener('click', (e) => {
+          if (e.target.closest('[data-copy-order]') && lastOrderSummary) {
+            copyTextSafe(lastOrderSummary, 'Đã sao chép đơn hàng.');
+          }
+        });
+      }
+      ['order-phone', 'order-address'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', clearOrderHandoff);
+      });
       runPcccScreener();
       calcWaterTank();
       calcGasSuppression();
