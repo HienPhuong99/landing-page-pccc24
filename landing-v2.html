@@ -1521,6 +1521,7 @@
       const summary = Tools.summarizeCart(cart);
       counter.textContent = summary.totalItems;
       drawerTotal.textContent = `${summary.totalPrice.toLocaleString('vi-VN')} đ`;
+      clearOrderHandoff();
 
       if (cart.length === 0) {
         container.innerHTML = `
@@ -1567,6 +1568,14 @@
     }
 
     let lastOrderSummary = '';
+    function clearOrderHandoff() {
+      lastOrderSummary = '';
+      const box = document.getElementById('order-handoff-box');
+      if (box) {
+        box.hidden = true;
+        box.innerHTML = '';
+      }
+    }
     function copyTextSafe(text, okMsg) {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('Hãy chọn và sao chép nội dung thủ công.'));
@@ -1669,6 +1678,10 @@
           }
         });
       }
+      ['order-phone', 'order-address'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', clearOrderHandoff);
+      });
       runPcccScreener();
       calcWaterTank();
       calcGasSuppression();

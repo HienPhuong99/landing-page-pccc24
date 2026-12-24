@@ -200,6 +200,13 @@ assert.ok(
     && faqBlock.indexOf('if (!answer || !icon) return;') < faqBlock.indexOf('answer.previousElementSibling'),
   'landing-v4.html toggleFaq phải guard null trước answer.previousElementSibling'
 );
+// Regression guards cho review lần 2 trên PR #2
+const v2RenderCart = v2Html.slice(v2Html.indexOf('function renderCart('), v2Html.indexOf('function toggleCartDrawer('));
+assert.ok(v2RenderCart.includes('clearOrderHandoff()'), 'landing-v2.html renderCart() phải xoá/ẩn handoff đơn cũ khi đổi giỏ');
+const v4LeadBlock = v4Html.slice(v4Html.indexOf('function handleLeadSubmit('), v4Html.indexOf('function showToast('));
+assert.ok(v4LeadBlock.includes("getElementById('lead-note')") && v4LeadBlock.includes('note:'), 'landing-v4.html handleLeadSubmit phải truyền ghi chú lead-note');
+const v4ModalTag = v4Html.slice(v4Html.indexOf('id="survey-modal"'), v4Html.indexOf('id="modal-container"') + 40);
+assert.ok(v4ModalTag.includes('max-height: calc(100dvh - 2rem)') && v4ModalTag.includes('overflow-y: auto'), 'landing-v4.html #modal-container phải cuộn được trên màn hình thấp');
 
 // Portal links
 const portalHtml = fs.readFileSync(path.join(ROOT, 'portal.html'), 'utf8');
